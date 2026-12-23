@@ -1,4 +1,4 @@
-Formulars (geometry reference guide)
+Formulars (geometry and trigonometry reference guide)
 
 <img width="511" height="276" alt="Screenshot 2026-12-23 at 11-48-43 geometry area volume parameter at DuckDuckGo" src="https://github.com/user-attachments/assets/10be418e-e81e-4e67-8a53-b3ccef9d1f20" />
 
@@ -157,6 +157,184 @@ double sa = 4 * pow(M_PI, 2) * R * r;
 ```
 
 
-Exerses: 
-https://www.education.com/resources/grade-7/worksheets/math/geometry/
-https://worksheets.clipart-library.com/10th-grade-geometry-worksheets.html
+## Exerses: 
+### https://www.education.com/resources/grade-7/worksheets/math/geometry/
+### https://worksheets.clipart-library.com/10th-grade-geometry-worksheets.html
+
+---------
+
+# Trigonometry Formulas & C++ Reference
+
+<img width="601" height="417" alt="Screenshot 2026-12-23 at 12-07-15 trigonometry at DuckDuckGo" src="https://github.com/user-attachments/assets/3a696d8f-fd4c-48da-a624-e5c55b66cb8d" />
+
+A quick reference guide for standard trigonometric formulas, identities, and triangle laws alongside their C++ implementations (`<cmath>`).
+
+> **Important C++ Note:** Standard `<cmath>` functions (`sin`, `cos`, `tan`, `asin`, `acos`, `atan`) operate strictly in **radians**. Always convert degrees to radians before passing angles into them.
+
+---
+
+## Angle Conversions
+
+### Degrees to Radians
+* **Parameters:** Angle in degrees $\theta_{\text{deg}}$
+* **Math Formula:** $\theta_{\text{rad}} = \theta_{\text{deg}} \times \frac{\pi}{180}$
+```cpp
+double rad = deg * (M_PI / 180.0);
+```
+
+### Radians to Degrees
+* **Parameters:** Angle in radians $\theta_{\text{rad}}$
+* **Math Formula:** $\theta_{\text{deg}} = \theta_{\text{rad}} \times \frac{180}{\pi}$
+```cpp
+double deg = rad * (180.0 / M_PI);
+```
+
+---
+
+## Right-Angled Triangle Ratios (SOH-CAH-TOA)
+
+> **Parameters:** Opposite side $O$, Adjacent side $A$, Hypotenuse $H$, Angle $\theta$ (in radians)
+
+### Primary Ratios (Sine, Cosine, Tangent)
+* **Math Sine:** $\sin(\theta) = \frac{O}{H}$
+* **Math Cosine:** $\cos(\theta) = \frac{A}{H}$
+* **Math Tangent:** $\tan(\theta) = \frac{O}{A}$
+```cpp
+double sinVal = sin(theta); // or O / H
+double cosVal = cos(theta); // or A / H
+double tanVal = tan(theta); // or O / A
+```
+
+### Reciprocal Ratios (Cosecant, Secant, Cotangent)
+* **Math Cosecant:** $\csc(\theta) = \frac{1}{\sin(\theta)} = \frac{H}{O}$
+* **Math Secant:** $\sec(\theta) = \frac{1}{\cos(\theta)} = \frac{H}{A}$
+* **Math Cotangent:** $\cot(\theta) = \frac{1}{\tan(\theta)} = \frac{A}{O}$
+```cpp
+double cscVal = 1.0 / sin(theta);
+double secVal = 1.0 / cos(theta);
+double cotVal = 1.0 / tan(theta);
+```
+
+### Inverse Ratios (Finding Angles)
+* **Math Arcsine:** $\theta = \arcsin\left(\frac{O}{H}\right)$
+* **Math Arccosine:** $\theta = \arccos\left(\frac{A}{H}\right)$
+* **Math Arctangent:** $\theta = \arctan\left(\frac{O}{A}\right)$
+* **Math 2-Argument Arctangent (Quadrant-safe):** $\theta = \text{atan2}(y, x)$
+```cpp
+double angleFromSin = asin(O / H);
+double angleFromCos = acos(A / H);
+double angleFromTan = atan(O / A);
+double quadrantSafeAngle = atan2(y, x); // Returns angle in [-pi, pi]
+```
+
+---
+
+## Non-Right Triangles (Oblique Triangles)
+
+> **Parameters:** Sides $a, b, c$ opposite to angles $A, B, C$ (in radians)
+
+### Law of Sines
+* **Math Formula:** $\frac{a}{\sin(A)} = \frac{b}{\sin(B)} = \frac{c}{\sin(C)}$
+* **Solve for Side $b$:** $b = \frac{a \cdot \sin(B)}{\sin(A)}$
+* **Solve for Angle $B$:** $B = \arcsin\left(\frac{b \cdot \sin(A)}{a}\right)$
+```cpp
+double sideB = (a * sin(B)) / sin(A);
+double angleB = asin((b * sin(A)) / a);
+```
+
+### Law of Cosines
+* **Solve for Side $c$:** $c = \sqrt{a^2 + b^2 - 2ab\cos(C)}$
+* **Solve for Angle $C$:** $C = \arccos\left(\frac{a^2 + b^2 - c^2}{2ab}\right)$
+```cpp
+double sideC = sqrt(a * a + b * b - 2 * a * b * cos(C));
+double angleC = acos((a * a + b * b - c * c) / (2 * a * b));
+```
+
+### Triangle Area (SAS Formula)
+* **Math Area:** $\text{Area} = \frac{1}{2}ab\sin(C)$
+```cpp
+double area = 0.5 * a * b * sin(C);
+```
+
+---
+
+## Fundamental Identities
+
+### Pythagorean Identities
+* **Identity 1:** $\sin^2(\theta) + \cos^2(\theta) = 1$
+* **Identity 2:** $1 + \tan^2(\theta) = \sec^2(\theta)$
+* **Identity 3:** $1 + \cot^2(\theta) = \csc^2(\theta)$
+```cpp
+double one = pow(sin(theta), 2) + pow(cos(theta), 2);
+```
+
+### Double-Angle Identities
+* **Double Sine:** $\sin(2\theta) = 2\sin(\theta)\cos(\theta)$
+* **Double Cosine:** $\cos(2\theta) = \cos^2(\theta) - \sin^2(\theta)$
+* **Double Tangent:** $\tan(2\theta) = \frac{2\tan(\theta)}{1 - \tan^2(\theta)}$
+```cpp
+double sin2Theta = 2 * sin(theta) * cos(theta);
+double cos2Theta = pow(cos(theta), 2) - pow(sin(theta), 2);
+double tan2Theta = (2 * tan(theta)) / (1 - pow(tan(theta), 2));
+```
+
+### Half-Angle Identities
+* **Half Sine:** $\sin\left(\frac{\theta}{2}\right) = \pm\sqrt{\frac{1 - \cos(\theta)}{2}}$
+* **Half Cosine:** $\cos\left(\frac{\theta}{2}\right) = \pm\sqrt{\frac{1 + \cos(\theta)}{2}}$
+* **Half Tangent:** $\tan\left(\frac{\theta}{2}\right) = \frac{1 - \cos(\theta)}{\sin(\theta)}$
+```cpp
+double sinHalf = sqrt((1.0 - cos(theta)) / 2.0);
+double cosHalf = sqrt((1.0 + cos(theta)) / 2.0);
+double tanHalf = (1.0 - cos(theta)) / sin(theta);
+```
+
+### Sum & Difference Identities
+* **Sine Sum/Diff:** $\sin(\alpha \pm \beta) = \sin(\alpha)\cos(\beta) \pm \cos(\alpha)\sin(\beta)$
+* **Cosine Sum/Diff:** $\cos(\alpha \pm \beta) = \cos(\alpha)\cos(\beta) \mp \sin(\alpha)\sin(\beta)$
+* **Tangent Sum/Diff:** $\tan(\alpha \pm \beta) = \frac{\tan(\alpha) \pm \tan(\beta)}{1 \mp \tan(\alpha)\tan(\beta)}$
+```cpp
+double sinSum = sin(alpha) * cos(beta) + cos(alpha) * sin(beta);
+double cosSum = cos(alpha) * cos(beta) - sin(alpha) * sin(beta);
+double tanSum = (tan(alpha) + tan(beta)) / (1.0 - tan(alpha) * tan(beta));
+```
+
+---
+
+## Circle & Wave Equations
+
+### Arc Length & Sector Area
+* **Parameters:** Radius $r$, Central angle $\theta$ (in radians)
+* **Math Arc Length:** $s = r\theta$
+* **Math Sector Area:** $A = \frac{1}{2}r^2\theta$
+```cpp
+double arcLength = r * theta;
+double sectorArea = 0.5 * r * r * theta;
+```
+
+### Sinusoidal Wave Equation
+* **Parameters:** Amplitude $A$, Angular frequency $\omega$, Phase shift $\phi$, Vertical shift $D$, Time $t$
+* **Math Formula:** $y(t) = A\sin(\omega t + \phi) + D$
+```cpp
+double y = A * sin(omega * t + phi) + D;
+```
+
+---
+
+## C++ Compiler Boilerplate
+
+To ensure `M_PI` compiles on every compiler (including MSVC on Windows), include this header guard at the top of your file:
+
+```cpp
+#include <iostream>
+#include <cmath>
+
+#ifndef M_PI
+#define M_PI 3.14159265358979323846
+#endif
+```
+## Exerces
+###  https://www.mathsisfun.com/algebra/trigonometry.html
+https://www.mathsisfun.com/sine-cosine-tangent.html
+
+<img width="973" height="690" alt="Screenshot 2026-12-23 at 12-05-33 Sine Cosine Tangent" src="https://github.com/user-attachments/assets/816de053-beac-4e7d-be50-9101b7561ebf" />
+
