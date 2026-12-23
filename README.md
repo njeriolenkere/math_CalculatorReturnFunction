@@ -1,8 +1,8 @@
-Formulars (geometry and trigonometry reference guide)
+# Formulas (Geometry and Trigonometry reference guide)
 
 <img width="511" height="276" alt="Screenshot 2026-12-23 at 11-48-43 geometry area volume parameter at DuckDuckGo" src="https://github.com/user-attachments/assets/10be418e-e81e-4e67-8a53-b3ccef9d1f20" />
 
-# Geometry Formulas & C++ Reference
+## Geometry Math Formulas & C++ Reference
 
 A quick reference guide for standard 2D and 3D geometric formulas alongside their C++ implementations (`<cmath>`).
 
@@ -163,7 +163,7 @@ double sa = 4 * pow(M_PI, 2) * R * r;
 
 ---------
 
-# Trigonometry Formulas & C++ Reference
+# Trigonometry Math Formulas & C++ Reference
 
 <img width="601" height="417" alt="Screenshot 2026-12-23 at 12-07-15 trigonometry at DuckDuckGo" src="https://github.com/user-attachments/assets/3a696d8f-fd4c-48da-a624-e5c55b66cb8d" />
 
@@ -333,8 +333,8 @@ To ensure `M_PI` compiles on every compiler (including MSVC on Windows), include
 #endif
 ```
 ## Exerces
-###  https://www.mathsisfun.com/algebra/trigonometry.html
-https://www.mathsisfun.com/sine-cosine-tangent.html
+### https://www.mathsisfun.com/algebra/trigonometry.html
+### https://www.mathsisfun.com/sine-cosine-tangent.html
 
 <img width="973" height="690" alt="Screenshot 2026-12-23 at 12-05-33 Sine Cosine Tangent" src="https://github.com/user-attachments/assets/816de053-beac-4e7d-be50-9101b7561ebf" />
 
