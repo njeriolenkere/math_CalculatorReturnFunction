@@ -193,6 +193,51 @@ double deg = rad * (180.0 / M_PI);
 
 ---
 
+## Pythagorean Theorem Formulas
+<img width="1200" height="672" alt="Notes_261224_092731_be3" src="https://github.com/user-attachments/assets/9c69f8a4-014f-4931-aada-16e4cf73671d" />
+* **Legs (a and b): The two shorter sides that meet to form the 90° right angle (like the corner of a square).
+* **Hypotenuse (c): The longest side, which sits directly opposite the 90° corner.
+# Pythagorean Theorem: Math vs. C++
+
+### 1. Standard Form (Hypotenuse)
+* **Math Hypotenuse:** $c = \sqrt{a^2 + b^2}$
+```cpp
+double c = std::hypot(a, b); // Safer than std::sqrt(a*a + b*b)
+```
+
+### 2. Rearranged Forms (Missing Leg)
+* **Math Leg $a$:** $a = \sqrt{c^2 - b^2}$
+* **Math Leg $b$:** $b = \sqrt{c^2 - a^2}$
+```cpp
+double a = std::sqrt((c * c) - (b * b));
+double b = std::sqrt((c * c) - (a * a));
+```
+
+### 3. 2D Coordinate Distance
+* **Math 2D Distance:** $d = \sqrt{(x_2 - x_1)^2 + (y_2 - y_1)^2}$
+```cpp
+double dist2D = std::hypot(x2 - x1, y2 - y1);
+```
+
+### 4. 3D Space Diagonal
+* **Math 3D Diagonal:** $d = \sqrt{a^2 + b^2 + c^2}$
+```cpp
+double diag3D = std::hypot(a, b, c); // Requires C++17 or newer
+```
+
+### 5. Converse Check (Right Triangle Test)
+* **Math Right Check:** $a^2 + b^2 = c^2$ (where $c$ is the longest side)
+* **Math Acute Check:** $a^2 + b^2 > c^2$
+* **Math Obtuse Check:** $a^2 + b^2 < c^2$
+```cpp
+bool isRight  = std::abs((a * a + b * b) - (c * c)) < 1e-9;
+bool isAcute  = (a * a + b * b) > (c * c);
+bool isObtuse = (a * a + b * b) < (c * c);
+```
+
+
+---
+
 ## Right-Angled Triangle Ratios (SOH-CAH-TOA)
 
 > **Parameters:** Opposite side $O$, Adjacent side $A$, Hypotenuse $H$, Angle $\theta$ (in radians)
