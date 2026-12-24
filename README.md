@@ -1,6 +1,6 @@
 # Formulas (Geometry and Trigonometry reference guide)
 ### Built-in C++ Options
-* **Depending on which version of C++ you are using, you don't even have to type out the digits yourself:
+* **Depending on which version of C++ you are using, you don't even have to type out the PI digits yourself:
 * **C++20 and newer (Recommended):** Include `<numbers>` and use `std::numbers::pi`.
 * **Older C++ versions:** Many compilers support `M_PI` from `<cmath>` (though on Windows/MSVC you sometimes need `#define _USE_MATH_DEFINES` before `#include <cmath>`).
 
