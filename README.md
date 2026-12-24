@@ -172,6 +172,8 @@ A quick reference guide for standard trigonometric formulas, identities, and tri
 > **Important C++ Note:** Standard `<cmath>` functions (`sin`, `cos`, `tan`, `asin`, `acos`, `atan`) operate strictly in **radians**. Always convert degrees to radians before passing angles into them.
 
 ---
+## Types of Triangels
+<img width="1280" height="720" alt="Notes_261224_093520_e0d" src="https://github.com/user-attachments/assets/e9b7add1-2600-4451-863f-3be864a62da3" />
 
 ## Angle Conversions
 
@@ -332,6 +334,9 @@ To ensure `M_PI` compiles on every compiler (including MSVC on Windows), include
 #define M_PI 3.14159265358979323846
 #endif
 ```
+### summary c++ formulas for right triangle
+<img width="3358" height="1340" alt="Screenshot_20261224_093253_Samsung Notes" src="https://github.com/user-attachments/assets/848d6b23-7f7e-490a-b94b-6ca6ab8fdb9a" />
+
 ## Exerces
 ### https://www.mathsisfun.com/algebra/trigonometry.html
 ### https://www.mathsisfun.com/sine-cosine-tangent.html
