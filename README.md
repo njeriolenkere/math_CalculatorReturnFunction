@@ -1,4 +1,9 @@
 # Formulas (Geometry and Trigonometry reference guide)
+### Built-in C++ Options
+* **Depending on which version of C++ you are using, you don't even have to type out the digits yourself:
+* **C++20 and newer (Recommended):** Include `<numbers>` and use `std::numbers::pi`.
+* **Older C++ versions:** Many compilers support `M_PI` from `<cmath>` (though on Windows/MSVC you sometimes need `#define _USE_MATH_DEFINES` before `#include <cmath>`).
+
 
 <img width="511" height="276" alt="Screenshot 2026-12-23 at 11-48-43 geometry area volume parameter at DuckDuckGo" src="https://github.com/user-attachments/assets/10be418e-e81e-4e67-8a53-b3ccef9d1f20" />
 
